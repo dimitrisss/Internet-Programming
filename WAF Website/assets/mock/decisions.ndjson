@@ -1,0 +1,5 @@
+{"ts": 1760265629, "action": "ALLOW", "ip": "192.168.1.224", "site": "home"}
+{"ts": 1760265689, "action": "BLOCK_SQLI", "ip": "127.0.0.1", "site": "home"}
+{"ts": 1760265749, "action": "CAPTCHA", "ip": "192.168.1.248", "site": "default"}
+{"ts": 1760265809, "action": "ALLOW", "ip": "192.168.1.224", "site": "home"}
+{"ts": 1760265869, "action": "BLOCK_REPUTATION", "ip": "127.0.0.1", "site": "admin"}

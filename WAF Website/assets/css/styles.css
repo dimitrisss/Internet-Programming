@@ -1,0 +1,254 @@
+
+:root {
+  --priority-high: #ef4444;
+  --priority-medium: #f59e0b;
+  --priority-low: #10b981;
+}
+body.dark {
+  --bs-body-bg: #0b0f14;
+  --bs-body-color: #e5e7eb;
+  --bs-dark-rgb: 15, 23, 42;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+.bg-body { background-color: var(--bs-body-bg); }
+.priority-pill { padding: .25rem .5rem; border-radius: 999px; font-size: .75rem; color:#fff; }
+.priority-High { background: var(--priority-high); }
+.priority-Medium { background: var(--priority-medium); }
+.priority-Low { background: var(--priority-low); }
+.table tbody tr.completed td { text-decoration: line-through; color: #9ca3af; }
+.card, .table { border-radius: 1rem; }
+
+
+/* --- WAF dashboard styling to match mock --- */
+:root{
+  --panel-bg: #f6f9fc;
+  --panel-border: #e5edf7;
+  --ink: #0f172a;
+  --muted: #6b7280;
+}
+.grid{ display:grid; gap:16px; }
+.grid.cols-2{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+.grid.cols-4{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 992px){
+  .grid.cols-4{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 576px){
+  .grid.cols-2, .grid.cols-4{ grid-template-columns: 1fr; }
+}
+.card{ background: var(--panel-bg); border:1px solid var(--panel-border); border-radius:16px; padding:16px; }
+.card h3{ font-size:1rem; letter-spacing:.02em; color:#334155; text-transform:uppercase; margin:0 0 12px; }
+.card.kpi .num{ font-size:28px; font-weight:700; color: var(--ink); border-top:3px solid #0f172a; padding-top:12px; display:inline-block; min-width:48px; }
+.muted{ color: var(--muted); }
+.badge-soft{ background:#eef2ff; color:#334155; }
+.table{ width:100%; border-collapse:separate; border-spacing:0; }
+.table th, .table td{ padding:10px 12px; border-bottom: 1px solid var(--panel-border); }
+.table thead th{ color:#334155; text-transform: none; font-weight:600; }
+
+/* --- Security page compact layout & bigger charts --- */
+.security-container{ max-width: 1400px; }
+.security-container .grid{ gap:12px; }
+.security-container .card.kpi{ padding:12px 16px; }
+.security-container .card{ padding:14px; }
+.security-container .card h3{ margin-bottom:8px; }
+.security-container .card.kpi .num{ font-size:22px; }
+.security-container .table th, 
+.security-container .table td{ padding:8px 10px; }
+.security-container canvas{ max-height: 280px; }
+
+/* --- Equal 1:1 chart layout --- */
+.security-container .grid.charts{ grid-template-columns: 1fr 1fr; }
+.security-container .grid.charts .card{ min-height: 360px; }
+.security-container .grid.charts canvas{ max-height: 320px; }
+
+/* --- Compact KPIs to match mock --- */
+.security-container .grid.kpis.kpis--compact .card{ padding:10px 14px; border-radius:20px; }
+.security-container .grid.kpis.kpis--compact .card h3{ font-size:1rem; margin:2px 0 6px; text-transform:uppercase; letter-spacing:.04em; }
+.security-container .grid.kpis.kpis--compact .card.kpi .num{ font-size:18px; padding-top:8px; border-top-width:4px; min-width:36px; }
+.security-container .grid.kpis.kpis--compact{ margin-bottom:8px; }
+
+/* --- Compact tables & IP boxes (50% smaller) --- */
+.security-container .grid.cols-2 .card,
+.security-container .grid.cols-2 + .grid.cols-2 .card {
+  padding:8px 10px;
+  min-height:180px;
+  border-radius:12px;
+}
+.security-container .grid.cols-2 .card h3 {
+  font-size:0.95rem;
+  margin-bottom:6px;
+}
+.security-container .table th, 
+.security-container .table td {
+  padding:6px 8px;
+  font-size:0.9rem;
+}
+.security-container .table thead th {
+  font-weight:600;
+}
+
+/* --- Dark theme support using Bootstrap data-bs-theme=dark --- */
+:root[data-bs-theme='dark']{
+  --panel-bg: #0b1220;
+  --panel-border: #1e293b;
+  --ink: #e5e7eb;
+  --muted: #94a3b8;
+}
+:root[data-bs-theme='dark'] .card{
+  background-color: var(--panel-bg);
+  color: var(--ink);
+  border-color: var(--panel-border);
+}
+:root[data-bs-theme='dark'] .table th, 
+:root[data-bs-theme='dark'] .table td{
+  border-color: var(--panel-border);
+}
+:root[data-bs-theme='dark'] .badge-soft{ background:#1e293b; color:#e5e7eb; }
+
+/* --- Dark-mode polish for Home hero and brand color --- */
+:root[data-bs-theme='dark']{
+  --bs-primary: #1e3a8a; /* darker blue for headlines/buttons */
+  --bs-primary-rgb: 30,58,138;
+}
+:root[data-bs-theme='dark'] .bg-light{
+  background-color: #0e1422 !important;
+  border-color: rgba(255,255,255,0.08) !important;
+}
+:root[data-bs-theme='dark'] .text-body-secondary{ color: #a3b2c7 !important; }
+
+/* --- Dark mode contrast fixes (headings + WAF highlights) --- */
+:root[data-bs-theme='dark'] h1,
+:root[data-bs-theme='dark'] h2,
+:root[data-bs-theme='dark'] h3,
+:root[data-bs-theme='dark'] .display-5 {
+  color: #e5e7eb !important;
+}
+:root[data-bs-theme='dark'] p,
+:root[data-bs-theme='dark'] .lead,
+:root[data-bs-theme='dark'] .text-muted {
+  color: #cbd5e1 !important;
+}
+:root[data-bs-theme='dark'] .card h3 {
+  color: #d1d5db !important;
+}
+/* keep feature cards readable */
+:root[data-bs-theme='dark'] .card {
+  background-color: #0d1422;
+  border-color: #1f2a44;
+}
+
+/* --- Home dark-mode polish v2 --- */
+:root[data-bs-theme='dark'] .text-body-secondary{ color:#c7d1de !important; } /* clearer */
+:root[data-bs-theme='dark'] .text-muted{ color:#a9b7c8 !important; }          /* clearer */
+:root[data-bs-theme='dark'] .lead{ color:#d7dee8 !important; }                 /* hero paragraph */
+:root[data-bs-theme='dark'] section.bg-light{ box-shadow: inset 0 -1px 0 rgba(255,255,255,.05); }
+:root[data-bs-theme='dark'] .btn-primary{ background-color:#1e3a8a; border-color:#1e3a8a; }
+:root[data-bs-theme='dark'] .btn-primary:hover{ background-color:#25408f; border-color:#25408f; }
+
+/* --- Dark mode gradient for Home WAF highlights --- */
+:root[data-bs-theme='dark'] body { background-color:#0b0f16; }
+:root[data-bs-theme='dark'] section.bg-light {
+  background: linear-gradient(180deg, #0d111a 0%, #141b2b 100%) !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+}
+:root[data-bs-theme='dark'] .card.shadow-sm {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45) !important;
+}
+
+/* --- Dark mode: solid background for Home WAF highlights (no gradient) --- */
+:root[data-bs-theme='dark'] section.bg-light{
+  background-color:#0b0f16 !important;
+  background-image:none !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+:root[data-bs-theme='dark'] section.bg-light .display-5,
+:root[data-bs-theme='dark'] section.bg-light h2{ color:#e6eefb !important; }
+:root[data-bs-theme='dark'] section.bg-light p{ color:#cdd9ec !important; }
+
+/* --- Theme-aware background for the WAF highlights block --- */
+.waf-section{ background-color: #f6f8fb; } /* light theme */
+:root[data-bs-theme='dark'] .waf-section{ background-color:#0b0f16; }
+:root[data-bs-theme='dark'] .waf-section .display-5,
+:root[data-bs-theme='dark'] .waf-section h2{ color:#e6eefb !important; }
+:root[data-bs-theme='dark'] .waf-section .lead{ color:#cfd9e8 !important; }
+
+/* --- Dark mode: remove stray light backgrounds on Home --- */
+:root[data-bs-theme='dark'] body,
+:root[data-bs-theme='dark'] .bg-body{ background-color:#0b0f16 !important; }
+:root[data-bs-theme='dark'] .bg-white,
+:root[data-bs-theme='dark'] .bg-light{ background-color:#0b0f16 !important; }
+:root[data-bs-theme='dark'] .border-bottom{ border-bottom-color: rgba(255,255,255,0.06) !important; }
+:root[data-bs-theme='dark'] .waf-section{ background-color:#0b0f16 !important; }
+:root[data-bs-theme='dark'] .waf-section .card{ background-color:#0b1320; border-color:#182339; }
+
+/* --- Dark mode fixes for Tasks page --- */
+:root[data-bs-theme='dark'] .table { 
+  --bs-table-bg: transparent;
+  --bs-table-color: #e5e7eb;
+  --bs-table-border-color: #1f2937;
+  --bs-table-striped-bg: #0f172a;
+  --bs-table-striped-color: #e5e7eb;
+  --bs-table-hover-bg: #111827;
+  --bs-table-hover-color: #ffffff;
+}
+:root[data-bs-theme='dark'] thead.table-light, 
+:root[data-bs-theme='dark'] .table thead.table-light th {
+  background-color: #0f172a !important;
+  color: #e5e7eb !important;
+  border-color: #1f2937 !important;
+}
+:root[data-bs-theme='dark'] .form-control, 
+:root[data-bs-theme='dark'] .form-select {
+  background-color: #0f172a;
+  color: #e5e7eb;
+  border-color: #1f2937;
+}
+:root[data-bs-theme='dark'] .form-control::placeholder { color: #93a4b8; }
+
+
+/* Insights CTA buttons */
+.btn-insights{
+  --btn-bg1:#2563eb; --btn-bg2:#7c3aed;
+  background: linear-gradient(90deg, var(--btn-bg1), var(--btn-bg2));
+  color:#fff; border:none; border-radius:999px; padding:.5rem 1rem; font-weight:600;
+  box-shadow: 0 4px 14px rgba(37,99,235,.25);
+}
+.btn-insights:hover{ opacity:.95; transform: translateY(-1px); color:#fff; }
+.btn-insights i{ margin-right:.4rem; }
+
+
+/* --- Spacing tune for dashboard cards/charts --- */
+.security-container .grid{ gap:10px; }
+.security-container .card{ padding:12px; border-radius:14px; }
+.security-container .grid.charts .card{ min-height: 320px; } /* down from 360 */
+.security-container .grid.charts canvas{ max-height: 280px; } /* down a bit to reduce dead space */
+.security-container .table th, .security-container .table td{ padding:6px 8px; }
+
+
+/* --- Pastel/tight layout tune --- */
+.security-container .grid{ gap:8px; }
+.security-container .card{ padding:10px 12px; border-radius:14px; }
+.security-container .grid.charts .card{ min-height:300px; }
+.security-container .grid.charts canvas{ max-height:240px; }
+.security-container .kpis.kpis--compact{ margin-bottom:6px; }
+.security-container .table th, .security-container .table td{ padding:6px 8px; }
+
+
+/* --- Final spacing + responsive fix for Insights --- */
+.security-container .grid{ gap:8px; }
+.security-container .grid.charts{ row-gap:8px; }
+.security-container .grid.cols-3.charts{
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+}
+/* When 2 columns, make the last chart span to avoid a blank half-row */
+@media (max-width: 1400px){
+  .security-container .grid.cols-3.charts > .card:last-child{
+    grid-column: span 2;
+  }
+}
+/* Slightly smaller padding so canvases sit higher */
+.security-container .card{ padding:10px 12px; }
+.security-container .grid.charts .card{ min-height: 300px; }
+.security-container .grid.charts canvas{ max-height: 240px; }
